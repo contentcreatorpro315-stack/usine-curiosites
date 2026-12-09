@@ -1,0 +1,11 @@
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 720px; margin: 40px auto;
+       padding: 0 20px; color: #1a1a2e; line-height: 1.6; background: #fafaff; }
+h1 { color: #4b2bbd; }
+h2 { margin-top: 2em; }
+nav a { margin-right: 16px; }
+code, .code { font-family: ui-monospace, Consolas, monospace; }
+.code { display: block; word-break: break-all; padding: 16px; background: #fff; border: 2px solid #4b2bbd;
+        border-radius: 8px; font-size: 15px; margin: 16px 0; }
+button { font-size: 18px; padding: 10px 22px; border: 0; border-radius: 8px; background: #4b2bbd; color: #fff;
+         cursor: pointer; }
+.muted { color: #666; font-size: 14px; }

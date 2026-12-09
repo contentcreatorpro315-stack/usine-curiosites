@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connexion TikTok – Usine Curiosités</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Connexion TikTok</h1>
+<div id="ok" hidden>
+  <p>Autorisation reçue. Copie ce code et colle-le dans le terminal, à la question « Code : ».</p>
+  <span class="code" id="code"></span>
+  <button id="copy">Copier le code</button>
+  <p class="muted">Ce code ne sert qu'une fois et expire vite. Il n'est envoyé nulle part par cette page.</p>
+</div>
+<div id="err" hidden>
+  <p>TikTok a refusé la connexion : <strong id="msg"></strong></p>
+  <p>Relance la commande de connexion dans le terminal.</p>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get("code")) {
+    document.getElementById("code").textContent = q.get("code") + "|" + (q.get("state") || "");
+    document.getElementById("ok").hidden = false;
+    document.getElementById("copy").onclick = () =>
+      navigator.clipboard.writeText(document.getElementById("code").textContent)
+        .then(() => { document.getElementById("copy").textContent = "Copié !"; });
+  } else {
+    document.getElementById("msg").textContent = q.get("error_description") || q.get("error") || "aucun code reçu";
+    document.getElementById("err").hidden = false;
+  }
+  history.replaceState(null, "", location.pathname);   // retire le code de l'historique
+</script>
+</body>
+</html>
